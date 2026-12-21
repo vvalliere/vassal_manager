@@ -1,0 +1,46 @@
+l_english:
+
+# === Menu ===
+ open_vassal_manager_menu:0 "Open Vassal Manager"
+ open_vassal_manager_menu_desc:0 "Open the Vassal Manager menu to grant or revoke titles and shape your realm."
+ close_vassal_manager_menu:0 "Close Vassal Manager"
+ close_vassal_manager_menu_desc:0 "Close the Vassal Manager menu."
+
+# === Grant Decisions ===
+ grant_counties_decision:0 "Grant Counties"
+ grant_counties_decision_desc:0 "Grants all counties outside your capital duchy to randomly generated, skilled characters."
+ grant_counties_decision_tooltip:0 "As long as you pay your taxes..."
+
+ grant_counties_local_decision:0 "Grant Counties (Local)"
+ grant_counties_local_decision_desc:0 "Grants all counties outside your capital duchy to randomly generated characters suited to each county's local culture."
+ grant_counties_local_decision_tooltip:0 "A lord is only as good as his lands."
+
+ grant_duchies_decision:0 "Grant Duchies"
+ grant_duchies_decision_desc:0 "Grants duchies outside your capital duchy to random counts in their respective de jure duchies, along with their vassals."
+ grant_duchies_decision_tooltip:0 "Just keep the peasants away from me."
+
+ grant_kingdoms_decision:0 "Grant Kingdoms"
+ grant_kingdoms_decision_desc:0 "Grants kingdoms outside your capital kingdom to random dukes in their respective de jure kingdoms, along with their vassals."
+ grant_kingdoms_decision_tooltip:0 "Better not betray me."
+
+# === Revoke Decisions ===
+ revoke_every_title_decision:0 "Revoke Every Title"
+ revoke_every_title_decision_desc:0 "Revokes every title held by your vassals, returning them all to your direct control."
+ revoke_every_title_decision_tooltip:0 "Just need some me time."
+
+ revoke_every_infidel_title_decision:0 "Revoke Titles of Infidels"
+ revoke_every_infidel_title_decision_desc:0 "Revokes every title held by vassals who do not share your faith. Titular titles are excluded."
+ revoke_every_infidel_title_decision_tooltip:0 "They should have prayed harder."
+
+ revoke_every_barbarian_title_decision:0 "Revoke Titles of Barbarians"
+ revoke_every_barbarian_title_decision_desc:0 "Revokes every title held by vassals who do not share your culture. Titular titles are excluded."
+ revoke_every_barbarian_title_decision_tooltip:0 "Do they even know how to read?"
+
+# === Reform Decisions ===
+ republican_order_decision:0 "Republican Order"
+ republican_order_decision_desc:0 "Grants your vassals republican government with city succession and male-only laws skipped. Converts non-castle holdings to castles."
+ republican_order_decision_tooltip:0 "Order!"
+
+ divine_right_decision:0 "Divine Right"
+ divine_right_decision_desc:0 "Grants crown authority 3 and skips single heir succession and male-only laws. Rule by the grace of God."
+ divine_right_decision_tooltip:0 "I am the State!"

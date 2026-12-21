@@ -1,0 +1,60 @@
+# Vassal Manager - Menu open/close decisions
+# Controls visibility of the vassal manager menu via the vassal_manager character flag.
+
+open_vassal_manager_menu = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+    }
+    desc = open_vassal_manager_menu_desc
+    selection_tooltip = open_vassal_manager_menu_desc
+    confirm_text = CONFIRM_OKAY
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ruler = yes
+        is_ai = no
+        NOT = { has_character_flag = vassal_manager }
+    }
+
+    effect = {
+        add_character_flag = {
+            flag = vassal_manager
+        }
+    }
+
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+close_vassal_manager_menu = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+    }
+    desc = close_vassal_manager_menu_desc
+    selection_tooltip = close_vassal_manager_menu_desc
+    confirm_text = CONFIRM_OKAY
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ruler = yes
+        is_ai = no
+        has_character_flag = vassal_manager
+    }
+
+    effect = {
+        remove_character_flag = vassal_manager
+    }
+
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}

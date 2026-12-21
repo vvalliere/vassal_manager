@@ -1,0 +1,184 @@
+# Vassal Manager - Revoke decisions
+# Revokes titles from vassals and returns them to the ruler.
+
+revoke_every_title_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_war.dds"
+    }
+    desc = revoke_every_title_decision_desc
+    selection_tooltip = revoke_every_title_decision_tooltip
+    confirm_text = CONFIRM_OKAY
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ruler = yes
+        is_ai = no
+        has_character_flag = vassal_manager
+    }
+
+    cooldown = { days = 1 }
+
+    effect = {
+        every_sub_realm_title = {
+            add_to_temporary_list = target_title_counties
+        }
+        while = {
+            limit = {
+                any_in_list = {
+                    list = target_title_counties
+                    count >= 1
+                }
+            }
+            every_in_list = {
+                list = target_title_counties
+
+                limit = {
+                    holder = {
+                        target_is_liege_or_above = root
+                    }
+                }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = change
+                    add_claim_on_loss = no
+                }
+                change_title_holder = {
+                    holder = root
+                    change = scope:change
+                }
+                resolve_title_and_vassal_change = scope:change
+            }
+        }
+    }
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+revoke_every_infidel_title_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_war.dds"
+    }
+    desc = revoke_every_infidel_title_decision_desc
+    selection_tooltip = revoke_every_infidel_title_decision_tooltip
+    confirm_text = CONFIRM_OKAY
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ruler = yes
+        is_ai = no
+        has_character_flag = vassal_manager
+    }
+
+    cooldown = { days = 1 }
+
+    effect = {
+        every_sub_realm_title = {
+            limit = {
+                is_titular = no
+                not = { holder.faith = root.faith }
+            }
+            add_to_temporary_list = target_title_faith_limited_counties
+        }
+        while = {
+            limit = {
+                any_in_list = {
+                    list = target_title_faith_limited_counties
+                    count >= 1
+                }
+            }
+            every_in_list = {
+                list = target_title_faith_limited_counties
+
+                limit = {
+                    holder = {
+                        target_is_liege_or_above = root
+                    }
+                }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = change
+                    add_claim_on_loss = no
+                }
+                change_title_holder = {
+                    holder = root
+                    change = scope:change
+                }
+                resolve_title_and_vassal_change = scope:change
+            }
+        }
+    }
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
+
+revoke_every_barbarian_title_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_war.dds"
+    }
+    desc = revoke_every_barbarian_title_decision_desc
+    selection_tooltip = revoke_every_barbarian_title_decision_tooltip
+    confirm_text = CONFIRM_OKAY
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ruler = yes
+        is_ai = no
+        has_character_flag = vassal_manager
+    }
+
+    cooldown = { days = 1 }
+
+    effect = {
+        every_sub_realm_title = {
+            limit = {
+                is_titular = no
+                not = { holder.culture = root.culture }
+            }
+            add_to_temporary_list = target_title_culture_limited_counties
+        }
+        while = {
+            limit = {
+                any_in_list = {
+                    list = target_title_culture_limited_counties
+                    count >= 1
+                }
+            }
+            every_in_list = {
+                list = target_title_culture_limited_counties
+
+                limit = {
+                    holder = {
+                        target_is_liege_or_above = root
+                    }
+                }
+                create_title_and_vassal_change = {
+                    type = granted
+                    save_scope_as = change
+                    add_claim_on_loss = no
+                }
+                change_title_holder = {
+                    holder = root
+                    change = scope:change
+                }
+                resolve_title_and_vassal_change = scope:change
+            }
+        }
+    }
+    ai_potential = {
+        always = no
+    }
+    ai_will_do = {
+        base = 0
+    }
+}
