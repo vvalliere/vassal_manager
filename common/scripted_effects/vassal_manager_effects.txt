@@ -1,0 +1,35 @@
+# Vassal Manager - Scripted effects
+#
+# Ethnicity and appearance are generated at create_character time from the
+# culture the character is created WITH. Setting culture afterwards changes
+# the culture but leaves the face alone. The intended culture and faith are
+# resolved into scopes FIRST, then passed into create_character.
+#
+# Call on the title being granted. Requires root = the player.
+
+vm_resolve_spawn_identity_effect = {
+    root.culture = { save_scope_as = vm_spawn_culture }
+    root.faith = { save_scope_as = vm_spawn_faith }
+}
+
+vm_resolve_spawn_identity_local_effect = {
+    title_province = {
+        culture = { save_scope_as = vm_spawn_culture }
+    }
+    root.faith = { save_scope_as = vm_spawn_faith }
+}
+
+# Prefers an existing courtier over inventing a new person.
+# Requires scope:vm_spawn_culture and scope:vm_spawn_faith (set by
+# vm_resolve_spawn_identity_effect). Saves scope:receiver either way.
+
+vm_get_or_make_holder_effect = {
+    create_character = {
+        template = vm_county_holder_character
+        location = root.location
+        culture = scope:vm_spawn_culture
+        faith = scope:vm_spawn_faith
+
+        save_scope_as = receiver
+    }
+}
